@@ -1,0 +1,192 @@
+<!-- Blackmoor DCCRPG - Dungeon Crawl Classics character record (input only: no rolls, no auto-calc, no sheet workers) -->
+<div class="sheet-dcc">
+
+  <!-- background soak (decorative, sits behind the fields) -->
+  <div class="sheet-blood-bottom"></div>
+
+  <!-- ===== HEADER ===== -->
+  <div class="sheet-header">
+    <div class="sheet-emblem"></div>
+    <div class="sheet-title">
+      <div class="sheet-t1">Dungeon Crawl Classics</div>
+      <div class="sheet-t2">Character Record</div>
+      <div class="sheet-orn"><span class="sheet-l"></span>&#10070;<span class="sheet-r"></span></div>
+    </div>
+    <div class="sheet-lvlxp">
+      <div class="sheet-lvcell"><div class="sheet-cap">LEVEL</div><input type="text" name="attr_level"></div>
+      <div class="sheet-lvcell"><div class="sheet-cap">XP</div><input type="text" name="attr_xp"></div>
+    </div>
+  </div>
+
+  <!-- ===== IDENTITY ===== -->
+  <div class="sheet-identity">
+    <div class="sheet-irow sheet-r1">
+      <div class="sheet-f"><span class="sheet-lbl">Name &amp; Title</span><input type="text" name="attr_character_name"></div>
+      <div class="sheet-f"><span class="sheet-lbl">Class</span><input type="text" name="attr_class"></div>
+    </div>
+    <div class="sheet-irow sheet-r2">
+      <div class="sheet-f"><span class="sheet-lbl">Occupation</span><input type="text" name="attr_occupation"></div>
+      <div class="sheet-f"><span class="sheet-lbl">Player</span><input type="text" name="attr_player"></div>
+    </div>
+    <div class="sheet-irow sheet-r3">
+      <div class="sheet-f"><span class="sheet-lbl">Alignment</span><input type="text" name="attr_alignment"></div>
+      <div class="sheet-f"><span class="sheet-lbl">Starting Trade Goods</span><input type="text" name="attr_trade_goods"></div>
+    </div>
+  </div>
+
+  <!-- ===== STATS + VITALS/COMBAT ===== -->
+  <div class="sheet-middle">
+    <div class="sheet-left">
+      <div class="sheet-stats">
+        <div class="sheet-crossguard"><div class="sheet-gem"></div></div>
+        <div class="sheet-banner">
+          <div class="sheet-shead"><div></div><div>SCORE</div><div>CUR</div><div>MOD</div></div>
+          <div class="sheet-srow"><div class="sheet-ab">Str</div><input type="text" class="sheet-score" name="attr_str"><input type="text" class="sheet-cur" name="attr_str_cur"><input type="text" class="sheet-mod" name="attr_str_mod"></div>
+          <div class="sheet-srow"><div class="sheet-ab">Agi</div><input type="text" class="sheet-score" name="attr_agi"><input type="text" class="sheet-cur" name="attr_agi_cur"><input type="text" class="sheet-mod" name="attr_agi_mod"></div>
+          <div class="sheet-srow"><div class="sheet-ab">Sta</div><input type="text" class="sheet-score" name="attr_sta"><input type="text" class="sheet-cur" name="attr_sta_cur"><input type="text" class="sheet-mod" name="attr_sta_mod"></div>
+          <div class="sheet-srow"><div class="sheet-ab">Per</div><input type="text" class="sheet-score" name="attr_per"><input type="text" class="sheet-cur" name="attr_per_cur"><input type="text" class="sheet-mod" name="attr_per_mod"></div>
+          <div class="sheet-srow"><div class="sheet-ab">Int</div><input type="text" class="sheet-score" name="attr_int"><input type="text" class="sheet-cur" name="attr_int_cur"><input type="text" class="sheet-mod" name="attr_int_mod"></div>
+          <div class="sheet-srow"><div class="sheet-ab">Luc</div><input type="text" class="sheet-score" name="attr_luc"><input type="text" class="sheet-cur" name="attr_luc_cur"><input type="text" class="sheet-mod" name="attr_luc_mod"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-right">
+      <div class="sheet-vitals">
+        <div class="sheet-box sheet-vital sheet-v-ac">
+          <div class="sheet-ico sheet-ico-shield"></div>
+          <div class="sheet-vbody">
+            <div class="sheet-vname">AC</div>
+            <div class="sheet-vfields"><div class="sheet-vf"><input type="text" name="attr_ac"></div></div>
+          </div>
+          <div class="sheet-blood sheet-blood-ac"></div>
+        </div>
+        <div class="sheet-box sheet-vital sheet-v-hp">
+          <div class="sheet-ico sheet-ico-heart"></div>
+          <div class="sheet-vbody">
+            <div class="sheet-vname">HP</div>
+            <div class="sheet-vfields">
+              <div class="sheet-vf"><input type="text" name="attr_hp"><span class="sheet-lbl">Current</span></div>
+              <div class="sheet-slash">/</div>
+              <div class="sheet-vf"><input type="text" name="attr_hp_max"><span class="sheet-lbl">Max</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-box sheet-vital sheet-v-hd">
+          <div class="sheet-vbody">
+            <div class="sheet-vname">HD</div>
+            <div class="sheet-vfields"><div class="sheet-vf"><input type="text" name="attr_hit_die"><span class="sheet-lbl">Hit Die</span></div></div>
+          </div>
+          <div class="sheet-blood sheet-blood-hp"></div>
+        </div>
+      </div>
+
+      <div class="sheet-box sheet-combat">
+        <div class="sheet-sec-title">Combat</div>
+        <div class="sheet-cgrid">
+          <div class="sheet-cf"><input type="text" name="attr_speed"><span class="sheet-lbl">Speed</span></div>
+          <div class="sheet-cf"><input type="text" name="attr_initiative"><span class="sheet-lbl">Initiative</span></div>
+          <div class="sheet-cf"><input type="text" name="attr_action_dice"><span class="sheet-lbl">Action Dice</span></div>
+          <div class="sheet-cf"><input type="text" name="attr_attack"><span class="sheet-lbl">Attack</span></div>
+          <div class="sheet-cf"><input type="text" name="attr_crit_die"><span class="sheet-lbl">Crit Die / Table</span></div>
+          <div class="sheet-cf"><input type="text" name="attr_fumble_die"><span class="sheet-lbl">Fumble Die</span></div>
+          <div class="sheet-cf"><input type="text" name="attr_deed_die"><span class="sheet-lbl">Deed Die</span></div>
+          <div class="sheet-cf"><input type="text" name="attr_armor_check_penalty"><span class="sheet-lbl">Armor Check Penalty</span></div>
+        </div>
+        <div class="sheet-attacks">
+          <div class="sheet-atk">
+            <div class="sheet-ah">MELEE</div>
+            <div class="sheet-whead"><span>Weapon</span><span>Atk</span><span>Dmg</span></div>
+            <div class="sheet-wrow"><input type="text" class="sheet-wname" name="attr_melee1_weapon"><input type="text" name="attr_melee1_atk"><input type="text" name="attr_melee1_dmg"></div>
+            <div class="sheet-wrow"><input type="text" class="sheet-wname" name="attr_melee2_weapon"><input type="text" name="attr_melee2_atk"><input type="text" name="attr_melee2_dmg"></div>
+            <div class="sheet-wrow"><input type="text" class="sheet-wname" name="attr_melee3_weapon"><input type="text" name="attr_melee3_atk"><input type="text" name="attr_melee3_dmg"></div>
+          </div>
+          <div class="sheet-atk">
+            <div class="sheet-ah">RANGED</div>
+            <div class="sheet-whead"><span>Weapon</span><span>Atk</span><span>Dmg</span></div>
+            <div class="sheet-wrow"><input type="text" class="sheet-wname" name="attr_ranged1_weapon"><input type="text" name="attr_ranged1_atk"><input type="text" name="attr_ranged1_dmg"></div>
+            <div class="sheet-wrow"><input type="text" class="sheet-wname" name="attr_ranged2_weapon"><input type="text" name="attr_ranged2_atk"><input type="text" name="attr_ranged2_dmg"></div>
+            <div class="sheet-wrow"><input type="text" class="sheet-wname" name="attr_ranged3_weapon"><input type="text" name="attr_ranged3_atk"><input type="text" name="attr_ranged3_dmg"></div>
+          </div>
+        </div>
+        <div class="sheet-blood sheet-blood-combat"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LUCK / LANGUAGES / TRAINING ===== -->
+  <div class="sheet-box sheet-luck">
+    <div class="sheet-lgrid">
+      <div class="sheet-f sheet-ls"><span class="sheet-lbl">Lucky Sign / Birth Augur</span><input type="text" class="sheet-line" name="attr_lucky_sign"></div>
+      <div class="sheet-f sheet-lm"><span class="sheet-lbl">Luck Mod. Applies To</span><input type="text" class="sheet-line" name="attr_luck_mod_applies_to"></div>
+      <div class="sheet-f"><span class="sheet-lbl">Languages</span><input type="text" class="sheet-line" name="attr_languages"></div>
+      <div class="sheet-f"><span class="sheet-lbl">Trained Weapons &amp; Armor</span><input type="text" class="sheet-line" name="attr_trained_weapons_armor"></div>
+    </div>
+  </div>
+
+  <!-- ===== SAVES ===== -->
+  <div class="sheet-box sheet-saves">
+    <div class="sheet-sec-title">Saving Throws</div>
+    <div class="sheet-savegrid">
+      <div class="sheet-save">
+        <div class="sheet-ico sheet-ico-reflex"></div>
+        <div class="sheet-sbody"><input type="text" name="attr_save_reflex"><div class="sheet-sname">REFLEX</div></div>
+      </div>
+      <div class="sheet-save">
+        <div class="sheet-ico sheet-ico-fortitude"></div>
+        <div class="sheet-sbody"><input type="text" name="attr_save_fortitude"><div class="sheet-sname">FORTITUDE</div></div>
+      </div>
+      <div class="sheet-save">
+        <div class="sheet-ico sheet-ico-will"></div>
+        <div class="sheet-sbody"><input type="text" name="attr_save_will"><div class="sheet-sname">WILL</div></div>
+      </div>
+    </div>
+    <div class="sheet-blood sheet-blood-saves"></div>
+  </div>
+
+  <!-- ===== SPECIAL ABILITIES ===== -->
+  <div class="sheet-box sheet-special">
+    <div class="sheet-sec-title">Special Abilities &amp; Features</div>
+    <textarea name="attr_special_abilities"></textarea>
+  </div>
+
+  <!-- ===== EQUIPMENT / TREASURE ===== -->
+  <div class="sheet-twocol">
+    <div class="sheet-box sheet-equip">
+      <div class="sheet-sec-title">Equipment</div>
+      <textarea name="attr_equipment"></textarea>
+    </div>
+    <div class="sheet-box sheet-treasure">
+      <div class="sheet-sec-title">Treasure</div>
+      <div class="sheet-coins">
+        <div class="sheet-coin"><input type="text" name="attr_coins_pp"><span class="sheet-lbl">PP</span></div>
+        <div class="sheet-coin"><input type="text" name="attr_coins_gp"><span class="sheet-lbl">GP</span></div>
+        <div class="sheet-coin"><input type="text" name="attr_coins_ep"><span class="sheet-lbl">EP</span></div>
+        <div class="sheet-coin"><input type="text" name="attr_coins_sp"><span class="sheet-lbl">SP</span></div>
+        <div class="sheet-coin"><input type="text" name="attr_coins_cp"><span class="sheet-lbl">CP</span></div>
+      </div>
+      <textarea name="attr_treasure"></textarea>
+    </div>
+  </div>
+
+  <!-- ===== CLASS FEATURES ===== -->
+  <div class="sheet-box sheet-features">
+    <div class="sheet-sec-title">Class Features</div>
+    <textarea name="attr_class_features"></textarea>
+  </div>
+
+  <!-- ===== SPELLS ===== -->
+  <div class="sheet-box sheet-spells">
+    <div class="sheet-sec-title">Spells</div>
+    <textarea name="attr_spells"></textarea>
+  </div>
+
+  <!-- ===== NOTES ===== -->
+  <div class="sheet-box sheet-notes">
+    <div class="sheet-sec-title">Notes</div>
+    <textarea name="attr_notes"></textarea>
+  </div>
+
+  <div class="sheet-footer">&#10070; &nbsp; BLACKMOOR &nbsp; &#10070;</div>
+
+</div>

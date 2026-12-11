@@ -1,0 +1,214 @@
+/* Blackmoor DCCRPG - Dungeon Crawl Classics character sheet for Roll20 (input only)
+   Paste into: Game Settings > Character Sheet Template > Custom > CSS Styling tab.
+   Every rule is scoped to .charsheet .sheet-dcc, and every class carries the sheet- prefix,
+   so it behaves the same with Character Sheet Enhancement on or off.
+   Fonts are the Google Fonts API v1 form (css?family=), as Roll20 needs. */
+@import url('https://fonts.googleapis.com/css?family=Pirata+One&display=swap');
+@import url('https://fonts.googleapis.com/css?family=UnifrakturMaguntia&display=swap');
+@import url('https://fonts.googleapis.com/css?family=IM+Fell+English:400,400i&display=swap');
+@import url('https://fonts.googleapis.com/css?family=IM+Fell+English+SC&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Cinzel:400,700&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Grenze:400,600,700&display=swap');
+
+/* ===== IMAGES: the only place image addresses appear in the CSS =====
+   Upload everything in the images folder to one public host, then do a find-and-replace of
+   https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/   with your folder URL (keep the trailing slash).
+   Example:  https://raw.githubusercontent.com/YOURNAME/YOURREPO/main/images/
+   Any image that fails to load simply leaves that decoration out; the fields still work. */
+.charsheet .sheet-dcc .sheet-emblem { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/emblem.png"); }
+.charsheet .sheet-dcc .sheet-ico-shield { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/icon-shield.png"); }
+.charsheet .sheet-dcc .sheet-ico-heart { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/icon-heart.png"); }
+.charsheet .sheet-dcc .sheet-ico-reflex { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/icon-reflex.png"); }
+.charsheet .sheet-dcc .sheet-ico-fortitude { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/icon-fortitude.png"); }
+.charsheet .sheet-dcc .sheet-ico-will { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/icon-will.png"); }
+.charsheet .sheet-dcc .sheet-blood-ac { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/blood-1.png"); }
+.charsheet .sheet-dcc .sheet-blood-combat { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/blood-2.png"); }
+.charsheet .sheet-dcc .sheet-blood-saves { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/blood-3.png"); }
+.charsheet .sheet-dcc .sheet-blood-hp { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/blood-4.png"); }
+.charsheet .sheet-dcc .sheet-blood-bottom { background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/blood-bottom.png"); }
+.charsheet .sheet-dcc::before { content:""; position:absolute; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none; background-image:url("https://raw.githubusercontent.com/Karlat57/blackmoor-dcc-sheet/main/images/paper-grain.png"); }
+/* ===== the sheet =====
+   Pale green paper and dark green ink, after the old TSR B/X record sheets. */
+.charsheet .sheet-dcc {
+  position:relative; z-index:0;
+  width:100%; max-width:880px; min-width:640px;
+  margin:0 auto; padding:30px 34px 34px;
+  overflow:hidden;
+  font-family:'IM Fell English', serif; font-size:16px; line-height:normal; text-align:left;
+  color:#15321c;
+  background-color:#b9dfb4;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(40,95,50,.13), rgba(0,0,0,0) 45%),
+    radial-gradient(ellipse at 88% 30%, rgba(40,95,50,.10), rgba(0,0,0,0) 40%),
+    radial-gradient(ellipse at 50% 60%, rgba(235,250,230,.40), rgba(0,0,0,0) 55%),
+    radial-gradient(ellipse at 8% 85%, rgba(40,95,50,.12), rgba(0,0,0,0) 42%),
+    radial-gradient(ellipse at 92% 95%, rgba(40,95,50,.14), rgba(0,0,0,0) 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(30,80,40,.14), rgba(0,0,0,0) 35%);
+}
+.charsheet .sheet-dcc, .charsheet .sheet-dcc * { box-sizing:border-box; }
+/* outer ink frame */
+.charsheet .sheet-dcc::after {
+  content:""; position:absolute; top:12px; right:12px; bottom:12px; left:12px; pointer-events:none;
+  border:3px double #15321c;
+  outline:1px solid #15321c; outline-offset:-7px;
+}
+/* ===== plain fillable fields ===== */
+.charsheet .sheet-dcc input[type="text"], .charsheet .sheet-dcc textarea {
+  font-family:'IM Fell English', serif;
+  font-size:17px;
+  color:#0f2a15;
+  background:rgba(0,0,0,0);
+  border:none;
+  outline:none;
+  padding:0 4px 1px;
+  margin:0;
+  box-shadow:none;
+  border-radius:0;
+  width:100%;
+  height:26px;
+  line-height:24px;
+}
+.charsheet .sheet-dcc textarea { resize:none; height:auto; display:block; line-height:26px; padding:2px 8px; }
+.charsheet .sheet-dcc input[type="text"]:focus, .charsheet .sheet-dcc textarea:focus { background:rgba(255,255,255,.35); outline:none; box-shadow:none; }
+.charsheet .sheet-dcc .sheet-line { border-bottom:1.5px solid #15321c; }
+/* ===== header ===== */
+.charsheet .sheet-dcc .sheet-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-bottom:14px; }
+.charsheet .sheet-dcc .sheet-emblem { flex:0 0 140px; width:140px; height:140px; background-size:contain; background-repeat:no-repeat; background-position:center; margin:0 5px; }
+.charsheet .sheet-dcc .sheet-title { flex:1 1 300px; text-align:center; }
+.charsheet .sheet-dcc .sheet-title .sheet-t1 { font-family:'UnifrakturMaguntia', serif; font-size:46px; line-height:1; letter-spacing:1px; }
+.charsheet .sheet-dcc .sheet-title .sheet-t2 { font-family:'Pirata One', serif; font-size:27px; line-height:1.1; margin-top:2px; letter-spacing:3px; }
+.charsheet .sheet-dcc .sheet-title .sheet-orn { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:6px; font-size:15px; }
+.charsheet .sheet-dcc .sheet-title .sheet-orn span { display:block; height:0; width:110px; border-top:1.5px solid #15321c; position:relative; }
+.charsheet .sheet-dcc .sheet-title .sheet-orn span::after { content:"\25C6"; position:absolute; top:-11px; font-size:9px; }
+.charsheet .sheet-dcc .sheet-title .sheet-orn span.sheet-l::after { right:-2px; }
+.charsheet .sheet-dcc .sheet-title .sheet-orn span.sheet-r::after { left:-2px; }
+.charsheet .sheet-dcc .sheet-lvlxp { flex:0 0 120px; display:flex; flex-direction:column; gap:7px; }
+.charsheet .sheet-dcc .sheet-lvcell { border:2px solid #15321c; outline:1px solid #15321c; outline-offset:2px; background:rgba(232,248,228,.35); text-align:center; }
+.charsheet .sheet-dcc .sheet-lvcell .sheet-cap { background:#15321c; color:#b9dfb4; font-family:'Cinzel', serif; font-weight:700; font-size:12px; letter-spacing:2px; padding:2px 0; }
+.charsheet .sheet-dcc .sheet-lvcell input[type="text"] { text-align:center; font-size:22px; height:30px; font-family:'Grenze', serif; font-weight:600; }
+/* ===== identity ===== */
+.charsheet .sheet-dcc .sheet-identity { border:2px solid #15321c; padding:8px 14px 10px; background:rgba(232,248,228,.25); position:relative; }
+.charsheet .sheet-dcc .sheet-identity::before { content:""; position:absolute; top:3px; right:3px; bottom:3px; left:3px; border:1px solid #15321c; pointer-events:none; }
+.charsheet .sheet-dcc .sheet-irow { display:grid; column-gap:22px; align-items:end; margin-bottom:2px; }
+.charsheet .sheet-dcc .sheet-irow.sheet-r1 { grid-template-columns:1.45fr .75fr; }
+.charsheet .sheet-dcc .sheet-irow.sheet-r2 { grid-template-columns:1.2fr .8fr; }
+.charsheet .sheet-dcc .sheet-irow.sheet-r3 { grid-template-columns:.8fr 1.2fr; margin-bottom:0; }
+.charsheet .sheet-dcc .sheet-f { display:flex; flex-direction:row; align-items:flex-end; gap:8px; }
+.charsheet .sheet-dcc .sheet-f .sheet-lbl { white-space:nowrap; padding-bottom:5px; }
+.charsheet .sheet-dcc .sheet-lbl { font-family:'IM Fell English SC', serif; font-size:13px; letter-spacing:.8px; color:#24472b; line-height:1.1; }
+.charsheet .sheet-dcc .sheet-f .sheet-lbl { font-size:14px; }
+.charsheet .sheet-dcc .sheet-f input[type="text"] { border-bottom:1.5px solid #15321c; }
+/* ===== section frames ===== */
+.charsheet .sheet-dcc .sheet-box { position:relative; border:2px solid #15321c; }
+/* the faint light fill of each box lies underneath everything, so the blood soak stays dark */
+.charsheet .sheet-dcc .sheet-box::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; background:rgba(232,248,228,.22); }
+.charsheet .sheet-dcc .sheet-box::before { content:""; position:absolute; top:3px; right:3px; bottom:3px; left:3px; border:1px solid #15321c; pointer-events:none; }
+.charsheet .sheet-dcc .sheet-sec-title { font-family:'Pirata One', serif; font-size:25px; text-align:center; line-height:1.1; padding:6px 0 3px; letter-spacing:1.5px; }
+.charsheet .sheet-dcc .sheet-sec-title::after { content:""; display:block; width:60%; margin:3px auto 0; border-top:1px solid #15321c; }
+/* ===== middle: ability banner | vitals + combat ===== */
+.charsheet .sheet-dcc .sheet-middle { display:flex; flex-wrap:wrap; gap:18px; margin-top:18px; align-items:flex-start; }
+.charsheet .sheet-dcc .sheet-left { flex:1 1 280px; max-width:318px; margin:0 auto; }
+.charsheet .sheet-dcc .sheet-right { flex:1 1 430px; min-width:0; display:flex; flex-direction:column; gap:14px; }
+.charsheet .sheet-dcc .sheet-stats { position:relative; }
+.charsheet .sheet-dcc .sheet-stats .sheet-crossguard { height:14px; margin:0 -8px 0; background:#15321c; position:relative; border-radius:2px; }
+.charsheet .sheet-dcc .sheet-stats .sheet-crossguard::before, .charsheet .sheet-dcc .sheet-stats .sheet-crossguard::after { content:""; position:absolute; top:-5px; width:0; height:0; border-top:12px solid rgba(0,0,0,0); border-bottom:12px solid rgba(0,0,0,0); }
+.charsheet .sheet-dcc .sheet-stats .sheet-crossguard::before { left:-14px; border-right:16px solid #15321c; }
+.charsheet .sheet-dcc .sheet-stats .sheet-crossguard::after { right:-14px; border-left:16px solid #15321c; }
+.charsheet .sheet-dcc .sheet-stats .sheet-crossguard .sheet-gem { position:absolute; left:50%; top:50%; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; background:#b9dfb4; border:3px solid #15321c; }
+.charsheet .sheet-dcc .sheet-stats .sheet-crossguard .sheet-gem::after { content:""; position:absolute; top:4px; right:4px; bottom:4px; left:4px; border-radius:50%; background:#15321c; }
+.charsheet .sheet-dcc .sheet-banner {
+  position:relative;
+  margin:0 6px;
+  padding:16px 14px 54px;
+  background:rgba(232,248,228,.32);
+  border-left:2.5px solid #15321c; border-right:2.5px solid #15321c;
+  clip-path: polygon(0 0,100% 0,100% 90%,94% 100%,88% 91%,81% 99%,74% 90%,66% 100%,58% 92%,50% 100%,42% 91%,34% 100%,26% 90%,18% 99%,11% 91%,5% 100%,0 90%);
+}
+.charsheet .sheet-dcc .sheet-banner::before { content:""; position:absolute; top:4px; right:4px; bottom:0; left:4px; border-left:1px solid #15321c; border-right:1px solid #15321c; border-top:1px solid #15321c; pointer-events:none; }
+.charsheet .sheet-dcc .sheet-shead { display:grid; grid-template-columns:50px repeat(3, minmax(0,1fr)); column-gap:8px; font-family:'Cinzel', serif; font-weight:700; font-size:10.5px; letter-spacing:1.2px; text-align:center; margin-bottom:2px; }
+.charsheet .sheet-dcc .sheet-srow { display:grid; grid-template-columns:50px repeat(3, minmax(0,1fr)); align-items:center; column-gap:8px; height:58px; }
+.charsheet .sheet-dcc .sheet-srow .sheet-ab { font-family:'UnifrakturMaguntia', serif; font-size:34px; line-height:1; padding-left:2px; }
+.charsheet .sheet-dcc .sheet-srow input[type="text"] { border:2px solid #15321c; background:rgba(232,248,228,.42); text-align:center; height:42px; font-family:'Grenze', serif; font-weight:600; width:100%; justify-self:center; }
+.charsheet .sheet-dcc .sheet-srow input.sheet-score { font-size:25px; max-width:64px; box-shadow:inset 0 0 0 1px #b9dfb4, inset 0 0 0 2px #15321c; }
+.charsheet .sheet-dcc .sheet-srow input.sheet-cur { font-size:20px; max-width:54px; height:36px; }
+.charsheet .sheet-dcc .sheet-srow input.sheet-mod { font-size:22px; max-width:58px; }
+/* ===== vitals ===== */
+.charsheet .sheet-dcc .sheet-vitals { display:flex; flex-wrap:wrap; gap:14px 14px; }
+.charsheet .sheet-dcc .sheet-vital { display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 10px; }
+.charsheet .sheet-dcc .sheet-v-ac { flex:132 1 124px; min-width:116px; }
+.charsheet .sheet-dcc .sheet-v-hp { flex:188 1 180px; min-width:164px; }
+.charsheet .sheet-dcc .sheet-v-hd { flex:80 1 76px; min-width:68px; padding-left:8px; padding-right:8px; }
+.charsheet .sheet-dcc .sheet-vital .sheet-ico { flex:0 1 60px; min-width:42px; width:60px; height:67px; background-size:contain; background-repeat:no-repeat; background-position:center; }
+.charsheet .sheet-dcc .sheet-vital .sheet-ico-heart { flex:0 1 62px; width:62px; height:57px; }
+.charsheet .sheet-dcc .sheet-vital .sheet-vbody { flex:1 1 auto; min-width:0; text-align:center; }
+.charsheet .sheet-dcc .sheet-vital .sheet-vname { font-family:'Pirata One', serif; font-size:28px; line-height:1; letter-spacing:2px; }
+.charsheet .sheet-dcc .sheet-vital .sheet-vfields { display:flex; justify-content:center; align-items:flex-end; gap:6px; margin-top:6px; }
+.charsheet .sheet-dcc .sheet-vital .sheet-vf { display:flex; flex-direction:column; align-items:center; min-width:0; flex:1 1 0; max-width:64px; }
+.charsheet .sheet-dcc .sheet-v-ac .sheet-vf { min-width:46px; }
+.charsheet .sheet-dcc .sheet-vital input[type="text"] { width:100%; height:40px; border:2px solid #15321c; background:rgba(232,248,228,.42); text-align:center; font-size:24px; font-family:'Grenze', serif; font-weight:600; padding:0 2px; }
+.charsheet .sheet-dcc .sheet-vital .sheet-vf .sheet-lbl { margin-top:2px; font-size:12px; padding-bottom:0; white-space:nowrap; }
+.charsheet .sheet-dcc .sheet-vital .sheet-slash { flex:0 0 auto; font-family:'Grenze', serif; font-size:28px; line-height:40px; color:#24472b; }
+/* ===== combat ===== */
+.charsheet .sheet-dcc .sheet-combat { padding:0 12px 12px; }
+.charsheet .sheet-dcc .sheet-combat .sheet-sec-title { padding-top:5px; }
+.charsheet .sheet-dcc .sheet-cgrid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px 10px; margin-top:8px; }
+.charsheet .sheet-dcc .sheet-cf { display:flex; flex-direction:column; align-items:center; text-align:center; min-width:0; }
+.charsheet .sheet-dcc .sheet-cf input[type="text"] { border:1.5px solid #15321c; background:rgba(232,248,228,.42); text-align:center; height:32px; font-size:18px; }
+.charsheet .sheet-dcc .sheet-cf .sheet-lbl { margin:3px -10px 0; font-size:12px; letter-spacing:.5px; }
+.charsheet .sheet-dcc .sheet-attacks { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:10px; }
+.charsheet .sheet-dcc .sheet-atk { border:1.5px solid #15321c; }
+.charsheet .sheet-dcc .sheet-atk .sheet-ah { background:#15321c; color:#b9dfb4; font-family:'Cinzel', serif; font-weight:700; font-size:12px; letter-spacing:2px; text-align:center; padding:3px 0; }
+.charsheet .sheet-dcc .sheet-whead, .charsheet .sheet-dcc .sheet-wrow { display:grid; grid-template-columns:minmax(0,1fr) 46px 46px; column-gap:5px; padding:0 6px; }
+.charsheet .sheet-dcc .sheet-whead { font-family:'IM Fell English SC', serif; font-size:12px; letter-spacing:.6px; color:#24472b; text-align:center; padding-top:4px; padding-bottom:2px; }
+.charsheet .sheet-dcc .sheet-whead span:first-child { text-align:left; padding-left:3px; }
+.charsheet .sheet-dcc .sheet-wrow { padding-bottom:5px; }
+.charsheet .sheet-dcc .sheet-wrow input[type="text"] { border:1.5px solid #15321c; background:rgba(232,248,228,.42); text-align:center; height:28px; font-size:16px; padding:0 2px; }
+.charsheet .sheet-dcc .sheet-wrow input.sheet-wname { text-align:left; padding-left:5px; }
+/* ===== luck / languages / training ===== */
+.charsheet .sheet-dcc .sheet-luck { margin-top:18px; padding:8px 14px 10px; }
+.charsheet .sheet-dcc .sheet-lgrid { display:grid; grid-template-columns:1.5fr 1fr 1.1fr 1.3fr; column-gap:20px; align-items:end; }
+.charsheet .sheet-dcc .sheet-luck .sheet-f { flex-direction:column; align-items:stretch; gap:0; min-width:0; }
+.charsheet .sheet-dcc .sheet-luck .sheet-f .sheet-lbl { padding-bottom:0; white-space:normal; font-size:13px; }
+.charsheet .sheet-dcc .sheet-luck .sheet-f input[type="text"] { height:24px; }
+.charsheet .sheet-dcc .sheet-lgrid .sheet-line { border-bottom:1.5px solid #15321c; }
+/* ===== saves ===== */
+.charsheet .sheet-dcc .sheet-saves { margin-top:18px; padding:0 14px 12px; }
+.charsheet .sheet-dcc .sheet-savegrid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:8px; }
+.charsheet .sheet-dcc .sheet-save { display:flex; align-items:center; justify-content:center; gap:14px; padding:6px 10px; border:1.5px solid #15321c; background:rgba(232,248,228,.28); }
+.charsheet .sheet-dcc .sheet-save .sheet-ico { width:58px; height:58px; flex:0 0 auto; background-size:contain; background-repeat:no-repeat; background-position:center; }
+.charsheet .sheet-dcc .sheet-save .sheet-sbody { text-align:center; }
+.charsheet .sheet-dcc .sheet-save input[type="text"] { width:76px; height:42px; border:2px solid #15321c; background:rgba(232,248,228,.42); text-align:center; font-size:25px; font-family:'Grenze', serif; font-weight:600; }
+.charsheet .sheet-dcc .sheet-save .sheet-sname { font-family:'Cinzel', serif; font-weight:700; font-size:13px; letter-spacing:2px; margin-top:3px; }
+/* ===== big text boxes ===== */
+.charsheet .sheet-dcc .sheet-special { margin-top:18px; padding:0 10px 10px; }
+.charsheet .sheet-dcc .sheet-special textarea { min-height:312px; }
+.charsheet .sheet-dcc .sheet-twocol { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:18px; margin-top:22px; }
+.charsheet .sheet-dcc .sheet-equip, .charsheet .sheet-dcc .sheet-treasure { padding:0 10px 10px; display:flex; flex-direction:column; }
+.charsheet .sheet-dcc .sheet-equip textarea { flex:1 1 auto; min-height:416px; }
+.charsheet .sheet-dcc .sheet-coins { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:8px; margin:6px 4px 8px; }
+.charsheet .sheet-dcc .sheet-coin { display:flex; flex-direction:column; align-items:center; min-width:0; }
+.charsheet .sheet-dcc .sheet-coin input[type="text"] { border:1.5px solid #15321c; background:rgba(232,248,228,.42); text-align:center; height:32px; font-size:18px; }
+.charsheet .sheet-dcc .sheet-coin .sheet-lbl { font-family:'Cinzel', serif; font-weight:700; margin-top:2px; letter-spacing:1px; padding-bottom:0; }
+.charsheet .sheet-dcc .sheet-treasure textarea { flex:1 1 auto; min-height:356px; }
+.charsheet .sheet-dcc .sheet-features { margin-top:18px; padding:0 10px 10px; }
+.charsheet .sheet-dcc .sheet-features textarea { min-height:416px; }
+.charsheet .sheet-dcc .sheet-spells { margin-top:18px; padding:0 10px 10px; }
+.charsheet .sheet-dcc .sheet-spells textarea { min-height:442px; }
+.charsheet .sheet-dcc .sheet-notes { margin-top:18px; padding:0 10px 10px; }
+.charsheet .sheet-dcc .sheet-notes textarea { min-height:390px; text-shadow:0 0 3px rgba(225,244,220,.45); }
+.charsheet .sheet-dcc .sheet-footer { text-align:center; margin-top:14px; font-family:'IM Fell English SC', serif; font-size:13px; letter-spacing:3px; color:#0a170d; }
+/* faint writing lines inside the big text areas */
+.charsheet .sheet-dcc textarea {
+  background-image: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 25px, rgba(21,50,28,.26) 25px, rgba(21,50,28,.26) 26px);
+  background-position: 0 3px;
+  background-attachment: local;
+}
+/* ===== blood: decorative only, never catches the mouse ===== */
+.charsheet .sheet-dcc .sheet-blood { position:absolute; z-index:3; pointer-events:none; background-repeat:no-repeat; background-size:100% 100%; }
+/* small stains hang off the corners and edges of their boxes */
+.charsheet .sheet-dcc .sheet-blood-ac { left:-37px; top:-2px; width:80px; height:98px; }
+.charsheet .sheet-dcc .sheet-blood-hp { right:-30px; top:-16px; width:62px; height:49px; }
+.charsheet .sheet-dcc .sheet-blood-combat { right:-26px; top:167px; width:66px; height:117px; }
+.charsheet .sheet-dcc .sheet-blood-saves { right:-50px; top:70px; width:70px; height:83px; transform:scaleX(-1); }
+/* the soaked bottom lies behind the lettering (paper grain and ink stay on top) */
+.charsheet .sheet-dcc .sheet-blood-bottom { position:absolute; z-index:-1; left:0; bottom:0; width:100%; height:0; padding-bottom:90.909%; background-repeat:no-repeat; background-size:100% 100%; pointer-events:none; }
